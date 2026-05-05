@@ -44,12 +44,12 @@
             this.panelHeader = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblAmount = new System.Windows.Forms.Label();
+            this.btnDeposit = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.btnDeposit = new System.Windows.Forms.Button();
             this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
@@ -161,7 +161,7 @@
             // 
             // btnTransfer
             // 
-            this.btnTransfer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));
+            this.btnTransfer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(201)))), ((int)(((byte)(151)))));
             this.btnTransfer.ForeColor = System.Drawing.Color.White;
             this.btnTransfer.Location = new System.Drawing.Point(661, 501);
             this.btnTransfer.Margin = new System.Windows.Forms.Padding(4);
@@ -174,8 +174,8 @@
             // 
             // btnTakeLoan
             // 
-            this.btnTakeLoan.BackColor = System.Drawing.Color.White;
-            this.btnTakeLoan.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.btnTakeLoan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(126)))), ((int)(((byte)(20)))));
+            this.btnTakeLoan.ForeColor = System.Drawing.Color.White;
             this.btnTakeLoan.Location = new System.Drawing.Point(13, 619);
             this.btnTakeLoan.Margin = new System.Windows.Forms.Padding(4);
             this.btnTakeLoan.Name = "btnTakeLoan";
@@ -187,26 +187,27 @@
             // 
             // btnPayLoan
             // 
-            this.btnPayLoan.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.btnPayLoan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(126)))), ((int)(((byte)(20)))));
+            this.btnPayLoan.ForeColor = System.Drawing.Color.White;
             this.btnPayLoan.Location = new System.Drawing.Point(353, 619);
             this.btnPayLoan.Margin = new System.Windows.Forms.Padding(4);
             this.btnPayLoan.Name = "btnPayLoan";
             this.btnPayLoan.Size = new System.Drawing.Size(273, 69);
             this.btnPayLoan.TabIndex = 13;
             this.btnPayLoan.Text = "Pay Loan";
-            this.btnPayLoan.UseVisualStyleBackColor = true;
+            this.btnPayLoan.UseVisualStyleBackColor = false;
             this.btnPayLoan.Click += new System.EventHandler(this.btnPayLoan_Click);
             // 
             // btnShowAll
             // 
-            this.btnShowAll.BackColor = System.Drawing.Color.White;
-            this.btnShowAll.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.btnShowAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
+            this.btnShowAll.ForeColor = System.Drawing.Color.White;
             this.btnShowAll.Location = new System.Drawing.Point(661, 619);
             this.btnShowAll.Margin = new System.Windows.Forms.Padding(4);
             this.btnShowAll.Name = "btnShowAll";
             this.btnShowAll.Size = new System.Drawing.Size(273, 69);
             this.btnShowAll.TabIndex = 14;
-            this.btnShowAll.Text = "Show All";
+            this.btnShowAll.Text = "Show All Account";
             this.btnShowAll.UseVisualStyleBackColor = false;
             this.btnShowAll.Click += new System.EventHandler(this.btnShowAll_Click);
             // 
@@ -246,6 +247,22 @@
             this.lblAmount.Size = new System.Drawing.Size(118, 32);
             this.lblAmount.TabIndex = 5;
             this.lblAmount.Text = "Amount";
+            // 
+            // btnDeposit
+            // 
+            this.btnDeposit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(106)))), ((int)(((byte)(175)))));
+            this.btnDeposit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDeposit.ForeColor = System.Drawing.Color.White;
+            this.btnDeposit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDeposit.Location = new System.Drawing.Point(353, 501);
+            this.btnDeposit.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDeposit.Name = "btnDeposit";
+            this.btnDeposit.Size = new System.Drawing.Size(273, 69);
+            this.btnDeposit.TabIndex = 8;
+            this.btnDeposit.Text = "Deposit";
+            this.btnDeposit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnDeposit.UseVisualStyleBackColor = false;
+            this.btnDeposit.Click += new System.EventHandler(this.btnDeposit_Click);
             // 
             // pictureBox1
             // 
@@ -296,22 +313,6 @@
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 19;
             this.pictureBox2.TabStop = false;
-            // 
-            // btnDeposit
-            // 
-            this.btnDeposit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(106)))), ((int)(((byte)(175)))));
-            this.btnDeposit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDeposit.ForeColor = System.Drawing.Color.White;
-            this.btnDeposit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDeposit.Location = new System.Drawing.Point(353, 501);
-            this.btnDeposit.Margin = new System.Windows.Forms.Padding(4);
-            this.btnDeposit.Name = "btnDeposit";
-            this.btnDeposit.Size = new System.Drawing.Size(273, 69);
-            this.btnDeposit.TabIndex = 8;
-            this.btnDeposit.Text = "Deposit";
-            this.btnDeposit.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnDeposit.UseVisualStyleBackColor = false;
-            this.btnDeposit.Click += new System.EventHandler(this.btnDeposit_Click);
             // 
             // Form1
             // 

@@ -1,17 +1,13 @@
-﻿using Bank_system1;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
+using System.Windows.Forms;
+
 namespace Bank_system
 {
-    public class Bank
+  public class Bank
     {
-        public Account[] accounts = new Account[100];
-        public double[] loans = new double[100];
-        public int count = 0;
+      public Account[] accounts = new Account[100];
+      public double[] loans = new double[100];
+      public int count = 0;
 
         public void AddAccount(Account acc)
         {
@@ -81,43 +77,54 @@ namespace Bank_system
             {
                 if (accounts[i].AccNum == accNum)
                 {
-                    loans[i] += amount;
+                    loans[i] += amount; 
+
                     accounts[i].Deposit(amount);
+
+                    MessageBox.Show("Loan granted ");
                     return true;
                 }
             }
+
+            MessageBox.Show("Account not found ");
             return false;
         }
-
         public bool PayLoan(int accNum, double amount)
         {
             for (int i = 0; i < count; i++)
             {
                 if (accounts[i].AccNum == accNum)
                 {
-                    if (accounts[i].Balance >= amount)
+                    if (loans[i] <= 0)
                     {
-                        accounts[i].Withdraw(amount);
-                        loans[i] -= amount;
-                        return true;
+                        MessageBox.Show("No loan to pay ");
+                        return false;
                     }
+
+                    if (amount > loans[i])
+                    {
+                        MessageBox.Show("Amount exceeds remaining loan ");
+                        return false;
+                    }
+
+                    if (accounts[i].Balance < amount)
+                    {
+                        MessageBox.Show("Not enough balance ");
+                        return false;
+                    }
+
+                    accounts[i].Withdraw(amount);
+                    loans[i] -= amount;
+
+                    MessageBox.Show("Payment done\nRemaining loan: " + loans[i]);
+
+                    return true;
                 }
             }
+
+         
+            MessageBox.Show("Account not found ");
             return false;
-        }
-
-        public void SaveData()
-        {
-            StreamWriter w = new StreamWriter("accounts.txt");
-
-            for (int i = 0; i < count; i++)
-            {
-                w.WriteLine(accounts[i].AccNum + "," +
-                            accounts[i].Balance + "," +
-                            loans[i]);
-            }
-
-            w.Close();
         }
 
         public void LoadData()

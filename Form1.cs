@@ -14,8 +14,8 @@ namespace Bank_system1
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            int[] accNums = { 1001, 1002, 1003 };
-            double[] balances = { 5000, 3000, 7000 };
+            int[] accNums = { 2007, 7070, 2000, 2008 };
+            double[] balances = { 5000, 3000, 7000, 50000 };
 
             for (int i = 0; i < accNums.Length; i++)
             {
@@ -39,9 +39,9 @@ namespace Bank_system1
             double amount = double.Parse(txtAmount.Text);
 
             if (bank.Withdraw(acc, amount))
-                MessageBox.Show("Withdraw Done ✔");
+                MessageBox.Show("Withdraw Done");
             else
-                MessageBox.Show("Insufficient Balance ❌");
+                MessageBox.Show("Insufficient Balance ");
         }
 
         private void btnTransfer_Click(object sender, EventArgs e)
@@ -51,9 +51,9 @@ namespace Bank_system1
             double amount = double.Parse(txtAmount.Text);
 
             if (bank.Transfer(fromAcc, toAcc, amount))
-                MessageBox.Show("Transfer Done ✔");
+                MessageBox.Show("Transfer Done ");
             else
-                MessageBox.Show("Transfer Failed ❌");
+                MessageBox.Show("Transfer Failed ");
         }
 
         private void btnBalance_Click(object sender, EventArgs e)
@@ -64,7 +64,7 @@ namespace Bank_system1
             if (balance != -1)
                 MessageBox.Show("Balance: " + balance);
             else
-                MessageBox.Show("Account Not Found ❌");
+                MessageBox.Show("Account Not Found ");
         }
 
         private void btnTakeLoan_Click(object sender, EventArgs e)
@@ -72,23 +72,34 @@ namespace Bank_system1
             int acc = int.Parse(txtAccNum.Text);
             double loan = double.Parse(txtLoan.Text);
 
-            bank.TakeLoan(acc, loan); // بدون فايدة
+            bank.TakeLoan(acc, loan); 
 
-            MessageBox.Show("Loan Taken ✔\nAmount: " + loan);
+            MessageBox.Show("Loan Taken \nAmount: " + loan);
         }
 
         private void btnPayLoan_Click(object sender, EventArgs e)
         {
-            int acc = int.Parse(txtAccNum.Text);
-            double loan = double.Parse(txtLoan.Text);
+            int acc;
+            double amount;
 
-            double interestRate = 0.1; // 10%
-            double totalLoan = loan + (loan * interestRate);
+           
+            if (!int.TryParse(txtAccNum.Text, out acc))
+            {
+                MessageBox.Show("Invalid account number ");
+                return;
+            }
 
-            if (bank.PayLoan(acc, totalLoan))
-                MessageBox.Show("Loan Paid \nTotal Paid: " + totalLoan);
+            if (!double.TryParse(txtLoan.Text, out amount))
+            {
+                MessageBox.Show("Invalid amount");
+                return;
+            }
+
+       
+            if (bank.PayLoan(acc, amount))
+                MessageBox.Show("Loan Paid");
             else
-                MessageBox.Show("Not Enough Balance ");
+                MessageBox.Show("Failed ");
         }
 
         private void btnShowAll_Click(object sender, EventArgs e)

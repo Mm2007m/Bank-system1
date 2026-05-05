@@ -12,6 +12,7 @@ namespace Bank_system
     {
         public int AccNum { get; set; }
         public double Balance { get; set; }
+        public double Loan { get; set; } = 0;
 
         public Account(int accNum, double balance)
         {
@@ -32,6 +33,15 @@ namespace Bank_system
                 return true;
             }
             return false;
+        }
+        public void TakeLoan(double amount)
+        {
+            Loan += amount;
+        }
+
+        public double GetLoanWithInterest(double rate)
+        {
+            return Loan + (Loan * rate);
         }
     }
 }

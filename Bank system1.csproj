@@ -124,5 +124,11 @@
   <ItemGroup>
     <None Include="Resources\icons8-loan-50.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Blue Futuristic Artificial Intelligence Presentation.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\photo_2026-05-05_04-52-19.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

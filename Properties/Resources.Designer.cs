@@ -73,6 +73,16 @@ namespace Bank_system1.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Blue_Futuristic_Artificial_Intelligence_Presentation {
+            get {
+                object obj = ResourceManager.GetObject("Blue Futuristic Artificial Intelligence Presentation", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_arrow_50 {
             get {
                 object obj = ResourceManager.GetObject("icons8-arrow-50", resourceCulture);
@@ -136,6 +146,16 @@ namespace Bank_system1.Properties {
         internal static System.Drawing.Bitmap icons8_us_dollar_circled_50 {
             get {
                 object obj = ResourceManager.GetObject("icons8-us-dollar-circled-50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap photo_2026_05_05_04_52_19 {
+            get {
+                object obj = ResourceManager.GetObject("photo_2026-05-05_04-52-19", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
